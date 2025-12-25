@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Шинэ жилийн мэндчилгээ</title>
+
+<style>
+@keyframes glow {
+    0% { box-shadow: 0 0 10px #fff; }
+    50% { box-shadow: 0 0 25px #00e6ff; }
+    100% { box-shadow: 0 0 10px #fff; }
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 35px;
+    max-width: 420px;
+    text-align: center;
+    border-radius: 25px;
+    color: white;
+    animation: glow 3s infinite;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 20px;
+    color: #ffeb3b;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ❄️ Snowflakes */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎄 Шинэ жилийн мэнд! 🎄</h1>
+    <h2>Хүндэт Цэнд Аюуш багш аа</h2>
+
+    <p>
+        Ирж буй шинэ он таньд эрүүл энх, аз жаргал,  
+        ажлын өндөр амжилт, сайн сайхан бүхнийг авчрах болтугай.
+    </p>
+
+    <p>
+        Бидэнд мэдлэг, урам зориг хайрлаж,  
+        үргэлж чиглүүлж байдагт баярлалаа.
+    </p>
+
+    <p>❄️ Сурагчдаас ❄️</p>
+</div>
+
+<script>
+function createSnowflake() {
+    const snowflake = document.createElement("div");
+    snowflake.className = "snowflake";
+    snowflake.innerHTML = "❄️";
+    snowflake.style.left = Math.random() * window.innerWidth + "px";
+    snowflake.style.fontSize = (Math.random() * 10 + 10) + "px";
+    snowflake.style.animationDuration = (Math.random() * 3 + 5) + "s";
+
+    document.body.appendChild(snowflake);
+
+    setTimeout(() => {
+        snowflake.remove();
+    }, 8000);
+}
+
+setInterval(createSnowflake, 300);
+</script>
+
+</body>
+</html>
